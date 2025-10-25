@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deconstructing the Deal: The Hedge Fund Lifecycle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F2F5;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            min-height: 150px;
+        }
+        .flowchart-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #7A5195;
+            transform: rotate(90deg);
+        }
+        @media (min-width: 1024px) {
+            .flowchart-arrow {
+                transform: rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold" style="color: #003F5C;">Deconstructing the Deal</h1>
+            <p class="text-lg md:text-xl mt-2" style="color: #374C80;">The Hedge Fund Investment Lifecycle: From Idea to Absolute Return</p>
+        </header>
+        
+        <section class="mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold mb-4" style="color: #003F5C;">What is a Hedge Fund?</h2>
+                    <p class="mb-4">Hedge funds are actively managed, private investment pools that use sophisticated strategies like leverage, short-selling, and derivatives. Their primary goal is to generate **absolute returns**—positive results regardless of whether the market is rising or falling.</p>
+                    <p>This process is meticulously structured to find and exploit market inefficiencies, turning deep research into profitable opportunities for their high-net-worth and institutional investors.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-8 text-center" style="background-color: #003F5C; color: white;">
+                    <h3 class="text-2xl font-semibold mb-2">Global Hedge Fund AUM</h3>
+                    <p class="text-6xl font-extrabold" style="color: #FFA600;">$4.3 Trillion</p>
+                    <p class="mt-2 text-gray-200">(Assets Under Management, est. 2024)</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-10" style="color: #003F5C;">The 5-Step Investment Process</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #7A5195;">Step 1: Idea Generation & Strategy</h3>
+                    <p class="mb-4">The journey begins with an idea. Analysts and Portfolio Managers source potential investments by spotting mispricings through fundamental research, quantitative models, or macroeconomic analysis. Each idea is formalized into a specific trade—like buying an undervalued stock (a 'long' position) and selling an overvalued one (a 'short' position)—that must align with the fund's core strategy.</p>
+                </div>
+                 <div class="order-1 md:order-2 bg-white rounded-lg shadow-md p-6">
+                    <div class="chart-container">
+                        <canvas id="strategyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="chart-container">
+                        <canvas id="riskRewardChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-3" style="color: #7A5195;">Step 2: Deep Due Diligence & Modeling</h3>
+                    <p class="mb-4">No idea is pursued on gut feeling alone. It is rigorously tested. Analysts build detailed financial models to determine a security's true intrinsic value. The models are stress-tested against worst-case scenarios to understand potential vulnerabilities. The goal is to quantify the risk/reward profile and ensure the trade has a high potential to generate **Alpha**—returns that outperform the market benchmark.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #7A5195;">Step 3: Strategy Execution & Hedging</h3>
+                    <p class="mb-4">With a validated idea, the fund commits capital. The Portfolio Manager decides the position size and executes the trade. A key tool is **leverage**—borrowing capital to amplify the investment's size, which magnifies both potential gains and losses. Crucially, a **hedge** is implemented. This is an offsetting trade designed to mitigate risk. For example, while buying a specific tech stock, the fund might short a tech index to protect against a sector-wide downturn.</p>
+                </div>
+                <div class="order-1 md:order-2 bg-white rounded-lg shadow-md p-6">
+                     <h4 class="text-lg font-semibold text-center mb-4">The Power of 2x Leverage</h4>
+                     <div class="flex justify-around items-center">
+                        <div class="text-center p-4">
+                            <p class="text-lg font-medium">Without Leverage</p>
+                             <div class="w-24 h-24 rounded-full flex items-center justify-center mt-2" style="background-color: #EF5675;">
+                                <span class="text-white text-2xl font-bold">+10%</span>
+                            </div>
+                            <p class="text-sm mt-2">Initial Gain</p>
+                        </div>
+                        <div class="text-4xl font-light" style="color: #7A5195;">→</div>
+                        <div class="text-center p-4">
+                            <p class="text-lg font-medium">With Leverage</p>
+                            <div class="w-24 h-24 rounded-full flex items-center justify-center mt-2" style="background-color: #FFA600;">
+                                <span class="text-white text-2xl font-bold">+20%</span>
+                            </div>
+                             <p class="text-sm mt-2">Amplified Gain</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                 <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="chart-container">
+                        <canvas id="monitoringChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-3" style="color: #7A5195;">Step 4: Active Monitoring & Risk Management</h3>
+                    <p class="mb-4">Once a trade is live, it is never left unattended. The PM and risk team monitor key metrics in real-time, including **Value at Risk (VaR)**—a statistical measure of potential losses. If market events challenge the investment thesis, the position size may be reduced or the hedge increased to protect capital. Pre-defined exit criteria, based on profit targets or stop-loss limits, ensure disciplined decision-making.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #7A5195;">Step 5: Realizing Profit & Fee Structure</h3>
+                    <p class="mb-4">The final step is to exit the trade and crystallize returns. The fund sells its long positions and buys back its short positions. The profits are then subject to the industry-standard **"2 and 20" fee model**: a 2% management fee on total assets and a 20% performance fee on profits generated, often above a "high-water mark" to ensure managers are only paid for new gains. The remaining profits are distributed to investors.</p>
+                </div>
+                <div class="order-1 md:order-2 bg-white rounded-lg shadow-md p-6">
+                    <div class="chart-container">
+                        <canvas id="feesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-10" style="color: #003F5C;">Anatomy of a Trade: The Full Cycle</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
+                <div class="lg:col-span-2 flowchart-step" style="background-color: #003F5C; color: white;">
+                    <p class="text-5xl mb-2">①</p>
+                    <h4 class="font-bold">Idea Generation</h4>
+                </div>
+                <div class="lg:col-span-1 flowchart-arrow">→</div>
+                <div class="lg:col-span-2 flowchart-step" style="background-color: #7A5195; color: white;">
+                     <p class="text-5xl mb-2">②</p>
+                    <h4 class="font-bold">Modeling & Due Diligence</h4>
+                </div>
+                 <div class="lg:col-span-1 flowchart-arrow">→</div>
+                <div class="lg:col-span-2 flowchart-step" style="background-color: #BC5090; color: white;">
+                     <p class="text-5xl mb-2">③</p>
+                    <h4 class="font-bold">Execution & Hedging</h4>
+                </div>
+                <div class="w-full lg:col-span-11 my-4 lg:my-0 flex justify-center items-center">
+                    <div class="flowchart-arrow lg:hidden">↓</div>
+                </div>
+                <div class="hidden lg:block lg:col-span-2"></div>
+                <div class="hidden lg:block lg:col-span-1"></div> 
+                <div class="hidden lg:block lg:col-span-2"></div>
+                <div class="hidden lg:block lg:col-span-1"></div>
+                <div class="lg:col-span-2 flowchart-step order-last lg:order-none" style="background-color: #FF764A; color: white;">
+                    <p class="text-5xl mb-2">⑤</p>
+                    <h4 class="font-bold">Profit Realization</h4>
+                </div>
+                <div class="lg:col-span-1 flowchart-arrow order-last lg:order-none" style="transform: rotate(180deg);">←</div>
+                <div class="lg:col-span-2 flowchart-step order-last lg:order-none" style="background-color: #EF5675; color: white;">
+                    <p class="text-5xl mb-2">④</p>
+                    <h4 class="font-bold">Monitoring & Risk Mgt.</h4>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="text-center mt-12 text-gray-500 text-sm">
+            <p>This infographic is for illustrative purposes only and does not constitute investment advice.</p>
+        </footer>
+    </div>
+    
+    <script>
+        const brilliantBlues = ['#003F5C', '#7A5195', '#BC5090', '#EF5675', '#FF764A', '#FFA600'];
+        const tooltipTitleCallback = function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(' ');
+            } else {
+              return label;
+            }
+        };
+        const defaultPlugins = {
+            legend: {
+                position: 'top',
+                labels: {
+                    font: {
+                        family: 'Inter',
+                        size: 12
+                    }
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    title: tooltipTitleCallback
+                }
+            }
+        };
+        
+        const wrapLabel = (str) => {
+            if (str.length <= 16) {
+                return str;
+            }
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > 16) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines.filter(line => line);
+        };
+
+        const strategyLabels = ['Long/Short Equity', 'Global Macro', 'Event-Driven Arbitrage', 'Relative Value', 'Credit Strategies', 'Quantitative'];
+        const wrappedStrategyLabels = strategyLabels.map(wrapLabel);
+        
+        window.onload = function() {
+
+            new Chart(document.getElementById('strategyChart'), {
+                type: 'bar',
+                data: {
+                    labels: wrappedStrategyLabels,
+                    datasets: [{
+                        label: 'Strategy Popularity by AUM (%)',
+                        data: [35, 18, 15, 12, 10, 10],
+                        backgroundColor: brilliantBlues,
+                        borderColor: brilliantBlues,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                           beginAtZero: true,
+                           ticks: {
+                               callback: function(value) {
+                                   return value + "%"
+                               }
+                           }
+                        }
+                    },
+                    plugins: defaultPlugins
+                }
+            });
+
+            new Chart(document.getElementById('riskRewardChart'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Investment Opportunities',
+                        data: [
+                            {x: 0.8, y: 3.5}, {x: 1.1, y: 4.2}, {x: 1.5, y: 5.0}, 
+                            {x: 0.6, y: 6.1}, {x: 1.2, y: 2.1}, {x: 0.9, y: 1.5}
+                        ],
+                        backgroundColor: '#FF764A',
+                        pointRadius: 8,
+                        pointHoverRadius: 12
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            title: { display: true, text: 'Market Risk (Beta)' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Excess Return (Alpha %)' }
+                        }
+                    },
+                    plugins: {
+                         ...defaultPlugins,
+                         title: {
+                             display: true,
+                             text: 'Risk vs. Reward Analysis'
+                         }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('monitoringChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8'],
+                    datasets: [
+                    {
+                        label: 'Portfolio Value ($M)',
+                        data: [100, 103, 101, 105, 108, 106, 110, 112],
+                        borderColor: '#003F5C',
+                        backgroundColor: 'rgba(0, 63, 92, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Value at Risk (VaR) Limit',
+                        data: [95, 95, 95, 95, 95, 95, 95, 95],
+                        borderColor: '#EF5675',
+                        borderDash: [5, 5],
+                        fill: false,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                         y: {
+                            beginAtZero: false,
+                            ticks: {
+                               callback: function(value) {
+                                   return '$' + value + "M"
+                               }
+                           }
+                        }
+                    },
+                    plugins: {
+                         ...defaultPlugins,
+                         title: {
+                             display: true,
+                             text: 'Portfolio Monitoring Over Time'
+                         }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('feesChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Investor Profit', 'Performance Fee (20%)', 'Management Fee (2%)'],
+                    datasets: [{
+                        label: 'Profit Distribution',
+                        data: [78, 20, 2],
+                        backgroundColor: ['#003F5C', '#BC5090', '#FFA600'],
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                         ...defaultPlugins,
+                         title: {
+                             display: true,
+                             text: 'The "2 and 20" Fee Model Breakdown'
+                         }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
